@@ -30,6 +30,7 @@ export function buildManifest(): AddonManifest {
       { key: 'uploadSpeed', label: 'Upload speed' },
       { key: 'downloading', label: 'Downloading' },
       { key: 'queued', label: 'Queued' },
+      { key: 'build', label: 'Build' },
     ],
     compliance: { disclaimer: DISCLAIMER, requiresConsent: true },
   };

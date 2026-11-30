@@ -24,6 +24,11 @@ ENV NODE_ENV=production \
 
 EXPOSE 8585
 
+# Last, so a new commit does not invalidate the layers above. Shown on the
+# Plugins page status panel (src/build-info.ts).
+ARG ADDON_BUILD_COMMIT=""
+ENV ADDON_BUILD_COMMIT=${ADDON_BUILD_COMMIT}
+
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s \
   CMD bun -e "const r = await fetch('http://127.0.0.1:' + (process.env.SLSKD_ADDON_PORT ?? 8585) + '/addon/v1/health'); if (!r.ok) process.exit(1); const b = await r.json(); if (b.ok !== true) process.exit(1);"
 

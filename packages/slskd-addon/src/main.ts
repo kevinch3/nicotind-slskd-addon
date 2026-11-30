@@ -15,6 +15,7 @@ import { SourceConnection } from './services/source-connection.js';
 import { TransferPoller } from './services/transfer-poller.js';
 import { markItemsCompletedByTransfer } from './services/job-store.js';
 import { buildSlskdStatus } from './services/slskd-status.js';
+import { buildRow } from './build-info.js';
 
 const log = createLogger('slskd-addon');
 
@@ -129,6 +130,7 @@ async function statusRows(): Promise<AddonStatusRow[]> {
   } catch {
     /* status is best-effort */
   }
+  rows.push(buildRow(process.env));
   return rows;
 }
 
