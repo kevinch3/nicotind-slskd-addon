@@ -44,8 +44,12 @@ docker run -d --name slskd-addon \
   -e SLSKD_ADDON_SLSKD_URL=http://slskd:5030 \
   -e SLSKD_ADDON_SLSKD_USERNAME=<slskd-user> \
   -e SLSKD_ADDON_SLSKD_PASSWORD=<slskd-pass> \
-  ghcr.io/kevinch3/nicotind-slskd-addon:latest
+  ghcr.io/kevinch3/nicotind-slskd-addon:edge
 ```
+
+Tags: **`:edge`** is every build of `main` (what NicotinD core runs), **`:release`** is the newest
+`v*` tag from now on, and `:X.Y.Z` holds one. `:latest` still follows `main` for compose files that
+predate these tags, and will be dropped.
 
 Then in NicotinD → **Extensions → Add addon**, register `http://<host>:8585` with the same token.
 
@@ -97,7 +101,8 @@ bun run gen:schema  # regenerate the published JSON Schema from the Zod DTOs
 ```
 
 CI (`.github/workflows/ci.yml`) runs typecheck + test and builds the image, publishing
-`ghcr.io/kevinch3/nicotind-slskd-addon` on pushes to `main` and version tags.
+`ghcr.io/kevinch3/nicotind-slskd-addon` on pushes to `main` (`:edge`) and version tags (`:release`,
+`:X.Y.Z`), only once the tests pass.
 
 ## Debugging memory
 
